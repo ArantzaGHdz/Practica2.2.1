@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.Button
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -75,6 +76,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.example.practica221.ui.theme.Practica221Theme
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -472,6 +474,20 @@ fun ContentView(){
                         contentDescription = "Mobile Apps"
                     )
                 }
+            }
+
+            val carrito = 0
+
+            Button (
+                onClick = {
+                    FirebaseCrashlytics.getInstance().
+                            log("Mensaje para FirebaseCrashlytics")
+                    FirebaseCrashlytics.getInstance().
+                            setCustomKey("carrito","$carrito")
+                    throw RuntimeException("Fallo de prueba para Firebase Crashlytics")
+                }
+            ) {
+                Text("Forzar Crash")
             }
         }
     }
